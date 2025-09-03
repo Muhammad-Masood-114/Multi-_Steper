@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>4 Step Multi Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .form-container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 420px;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        text-align: center;
+        color: #333;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #444;
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border 0.3s;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      .checkbox-group,
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .checkbox-group label,
+      .radio-group label {
+        font-size: 14px;
+        color: #444;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btns {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 12px;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: #0056b3;
+      }
+
+      .btn.secondary {
+        background: #6c757d;
+      }
+
+      .btn.secondary:hover {
+        background: #495057;
+      }
+
+      /* Step screens */
+      .step {
+        display: none;
+      }
+
+      .step.active {
+        display: block;
+      }
+      .progress-wrapper {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-bottom: 30px;
+      }
+
+      .progress-wrapper::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        height: 4px;
+        width: 100%;
+        background: #e0e0e0;
+        z-index: 1;
+      }
+
+      .progress {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        height: 4px;
+        width: 0;
+        background: #007bff;
+        z-index: 2;
+        transition: width 0.3s ease;
+      }
+
+      .step-counter {
+        position: relative;
+        z-index: 3;
+        background: #fff;
+        border: 2px solid #ccc;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: #666;
+        transition: all 0.3s ease;
+      }
+
+      .step-counter.active {
+        border-color: #007bff;
+        background: #007bff;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="progress-wrapper">
+        <div class="progress" id="progressLine"></div>
+        <div class="step-counter" id="counter1">1</div>
+        <div class="step-counter" id="counter2">2</div>
+        <div class="step-counter" id="counter3">3</div>
+        <div class="step-counter" id="counter4">4</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <form action="/" id="form">
+        <div class="step active" id="step1">
+          <h2>Step 1: User Information</h2>
+          <div class="form-group">
+            <label>Username</label>
+            <input id="username" type="text" placeholder="Enter username" />
+            <div class="error"></div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input id="password" type="password" placeholder="Enter password" />
+            <div class="error"></div>
+          </div>
+          <div class="form-group">
+            <label>Gmail</label>
+            <input id="gmail" type="email" placeholder="Enter Gmail" />
+            <div class="error"></div>
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" /> Male</label>
+              <label><input type="radio" name="gender" /> Female</label>
+              <label><input type="radio" name="gender" /> Other</label>
+            </div>
+          </div>
+          <div class="btns">
+            <button class="btn">Next</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step2">
+        <h2>Step 2: Preferences</h2>
+        <div class="form-group">
+          <label>Skills</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" /> HTML</label>
+            <label><input type="checkbox" /> CSS</label>
+            <label><input type="checkbox" /> JavaScript</label>
+            <label><input type="checkbox" /> Python</label>
+            <label><input type="checkbox" /> Java</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Mode</label>
+          <div class="radio-group">
+            <label
+              ><input type="radio" name="workmode" id="remote-btn" />
+              Remote</label
+            >
+            <label
+              ><input type="radio" name="workmode" id="On-site-btn" />
+              On-site</label
+            >
+          </div>
+        </div>
+        <!-- Extra fields (hidden at first) -->
+        <div id="remoteFields" style="display: none; margin-top: 10px">
+          <div class="form-group">
+            <input id="laptop" type="text" placeholder="Laptop Specs" />
+            <div class="error"></div>
+          </div>
+          <br /><br />
+          <div class="form-group">
+            <input id="internet" type="text" placeholder="Internet Speed" />
+            <div class="error"></div>
+          </div>
+          <br /><br />
+          <div class="form-group">
+            <input id="Salary" type="number" placeholder="Expected Salary" />
+            <div class="error"></div>
+          </div>
+          <div>
+            <br />
+            <label>Work With us</label>
+            <br /><br />
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="remote" id="work-remote-btn" />
+                Yes</label
+              >
+              <label><input type="radio" name="remote" />No</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="onsiteFields" style="display: none; margin-top: 10px">
+          <div class="form-group">
+            <input id="Location" type="text" placeholder="Office Location" />
+            <div class="error"></div>
+          </div>
+          <br />
+          <div class="form-group">
+            <input id="Shift" type="text" placeholder="Shift Timing" />
+            <div class="error"></div>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn secondary">Back</button>
+          <button class="btn">Next</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="step3">
+        <h2>Step 3: Profile Details</h2>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="Enter age" />
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select>
+            <option>-- Select Country --</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>India</option>
+            <option>Canada</option>
+            <option>Germany</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Short Bio</label>
+          <textarea
+            id="text-area"
+            rows="4"
+            placeholder="Write something about yourself..."
+          ></textarea>
+          <div id="word-Count"></div>
+          <div class="error"></div>
+        </div>
+        <div class="btns">
+          <button class="btn secondary">Back</button>
+          <button class="btn">Next</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" id="step4">
+        <h2>Step 4: Confirmation</h2>
+        <p>Please review your details before submitting.</p>
+        <ul>
+          <li><strong>Username:</strong> BOB</li>
+          <li><strong>Email:</strong> Bob@gamil</li>
+          <li><strong>Gender:</strong>male</li>
+          <li><strong>Skills:</strong> js</li>
+          <li><strong>Work Mode:</strong>Remote</li>
+          <li><strong>Age:</strong> 98</li>
+          <li><strong>Country:</strong> Pakistan</li>
+          <li><strong>Bio:</strong></li>
+        </ul>
+        <div class="btns">
+          <button class="btn secondary">Back</button>
+          <button class="btn">Submit</button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
