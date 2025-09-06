@@ -167,6 +167,9 @@
         background: #007bff;
         color: #fff;
       }
+      .error {
+        color: red;
+      }
     </style>
   </head>
   <body>
@@ -198,14 +201,38 @@
             <input id="gmail" type="email" placeholder="Enter Gmail" />
             <div class="error"></div>
           </div>
-          <div class="form-group">
+          <div class="form-group" id="genderGroup">
             <label>Gender</label>
             <div class="radio-group">
-              <label><input type="radio" name="gender" /> Male</label>
-              <label><input type="radio" name="gender" /> Female</label>
-              <label><input type="radio" name="gender" /> Other</label>
+              <label>
+                <input type="radio" name="gender" value="Male" /> Male
+              </label>
+              <label>
+                <input type="radio" name="gender" value="Female" /> Female
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="gender"
+                  id="radio-other"
+                  value="Other"
+                />
+                Other
+              </label>
+              <div class="error" id="genderError"></div>
+            </div>
+
+            <!-- Other gender text field (outside label, cleaner) -->
+            <div id="otherGenderWrapper" style="display: none">
+              <input
+                type="text"
+                id="other-input-gender"
+                placeholder="Please specify"
+              />
+              <div class="error" id="otherGenderError"></div>
             </div>
           </div>
+
           <div class="btns">
             <button class="btn">Next</button>
           </div>
@@ -230,12 +257,14 @@
           <div class="radio-group">
             <label
               ><input type="radio" name="workmode" id="remote-btn" />
+
               Remote</label
             >
             <label
               ><input type="radio" name="workmode" id="On-site-btn" />
               On-site</label
             >
+            <div class="error" id="workModeError"></div>
           </div>
         </div>
         <!-- Extra fields (hidden at first) -->
@@ -290,7 +319,8 @@
         <h2>Step 3: Profile Details</h2>
         <div class="form-group">
           <label>Age</label>
-          <input type="number" placeholder="Enter age" />
+          <input id="age-input" type="number" placeholder="Enter age" />
+          <div class="error"></div>
         </div>
         <div class="form-group">
           <label>Country</label>
@@ -302,6 +332,7 @@
             <option>Canada</option>
             <option>Germany</option>
           </select>
+          <div class="error"></div>
         </div>
         <div class="form-group">
           <label>Short Bio</label>
@@ -331,7 +362,10 @@
           <li><strong>Work Mode:</strong>Remote</li>
           <li><strong>Age:</strong> 98</li>
           <li><strong>Country:</strong> Pakistan</li>
-          <li><strong>Bio:</strong></li>
+          <li>
+            <strong>Bio:</strong>Crafting code by day, debugging dreams by
+            night. Let's turn ideas into reality! #DeveloperLife #CodingWizard
+          </li>
         </ul>
         <div class="btns">
           <button class="btn secondary">Back</button>
