@@ -233,145 +233,156 @@
             </div>
           </div>
 
+          <!-- Common_Btns -->
           <div class="btns">
-            <button class="btn">Next</button>
+            <button type="button" class="btn btn-next">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step" id="step2">
+          <h2>Step 2: Preferences</h2>
+          <div class="form-group">
+            <label>Skills</label>
+            <div class="checkbox-group">
+              <label><input name="skill" type="checkbox" /> HTML</label>
+              <label><input name="skill" type="checkbox" /> CSS</label>
+              <label><input name="skill" type="checkbox" /> JavaScript</label>
+              <label><input name="skill" type="checkbox" /> Python</label>
+              <label><input name="skill" type="checkbox" /> Java</label>
+            </div>
+            <div class="error" id="SkillsError"></div>
+          </div>
+          <div class="form-group">
+            <label>Work Mode</label>
+            <div class="radio-group">
+              <label
+                ><input type="radio" name="workmode" id="remote-btn" />
+
+                Remote</label
+              >
+              <label
+                ><input type="radio" name="workmode" id="On-site-btn" />
+                On-site</label
+              >
+              <div class="error" id="workModeError"></div>
+            </div>
+          </div>
+          <!-- Extra fields (hidden at first) -->
+          <div id="remoteFields" style="display: none; margin-top: 10px">
+            <div class="form-group">
+              <input id="laptop" type="text" placeholder="Laptop Specs" />
+              <div class="error"></div>
+            </div>
+            <br /><br />
+            <div class="form-group">
+              <input id="internet" type="text" placeholder="Internet Speed" />
+              <div class="error"></div>
+            </div>
+            <br /><br />
+            <div class="form-group">
+              <input id="Salary" type="number" placeholder="Expected Salary" />
+              <div class="error"></div>
+            </div>
+            <div>
+              <br />
+              <label>Work With us</label>
+              <br /><br />
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="remote" id="work-remote-btn" />
+                  Yes</label
+                >
+                <label><input type="radio" name="remote" />No</label>
+              </div>
+            </div>
+          </div>
+
+          <div id="onsiteFields" style="display: none; margin-top: 10px">
+            <div class="form-group">
+              <input id="Location" type="text" placeholder="Office Location" />
+              <div class="error"></div>
+            </div>
+            <br />
+            <div class="form-group">
+              <input id="Shift" type="text" placeholder="Shift Timing" />
+              <div class="error"></div>
+            </div>
+          </div>
+          <!-- Common_Btns -->
+          <div class="btns">
+            <button type="button" class="btn btn-prev secondary">
+              Previous
+            </button>
+            <button type="button" class="btn btn-next">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step" id="step3">
+          <h2>Step 3: Profile Details</h2>
+          <div class="form-group">
+            <label>Age</label>
+            <input id="age-input" type="number" placeholder="Enter age" />
+            <div class="error"></div>
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <select id="Country">
+              <option value="">-- Select Country --</option>
+              <option value="USA">USA</option>
+              <option value="UK">UK</option>
+              <option value="India">India</option>
+              <option value="Canda">Canada</option>
+              <option value="Germany">Germany</option>
+            </select>
+            <div class="error" id="select-Country"></div>
+          </div>
+          <div class="form-group">
+            <label>Short Bio</label>
+            <textarea
+              maxlength="100"
+              id="text-area"
+              rows="4"
+              placeholder="Write something about yourself..."
+            ></textarea>
+            <div id="word-Count"></div>
+            <div class="error"></div>
+          </div>
+          <!-- Common_Btns -->
+          <div class="btns">
+            <button type="button" class="btn btn-prev secondary">
+              Previous
+            </button>
+            <button type="button" class="btn btn-next">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step" id="step4">
+          <h2>Step 4: Confirmation</h2>
+          <p>Please review your details before submitting.</p>
+          <ul>
+            <li><strong>Username:</strong> BOB</li>
+            <li><strong>Email:</strong> Bob@gamil</li>
+            <li><strong>Gender:</strong>male</li>
+            <li><strong>Skills:</strong> js</li>
+            <li><strong>Work Mode:</strong>Remote</li>
+            <li><strong>Age:</strong> 98</li>
+            <li><strong>Country:</strong> Pakistan</li>
+            <li>
+              <strong>BIO: <span id="bio-div"></span></strong>
+            </li>
+          </ul>
+          <!-- Common_Btns -->
+          <div class="btns">
+            <button type="button" class="btn btn-prev secondary">
+              Previous
+            </button>
+            <button type="submit" id="submit" class="btn">Submit</button>
           </div>
         </div>
       </form>
-
-      <!-- STEP 2 -->
-      <div class="step" id="step2">
-        <h2>Step 2: Preferences</h2>
-        <div class="form-group">
-          <label>Skills</label>
-          <div class="checkbox-group">
-            <label><input type="checkbox" /> HTML</label>
-            <label><input type="checkbox" /> CSS</label>
-            <label><input type="checkbox" /> JavaScript</label>
-            <label><input type="checkbox" /> Python</label>
-            <label><input type="checkbox" /> Java</label>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Work Mode</label>
-          <div class="radio-group">
-            <label
-              ><input type="radio" name="workmode" id="remote-btn" />
-
-              Remote</label
-            >
-            <label
-              ><input type="radio" name="workmode" id="On-site-btn" />
-              On-site</label
-            >
-            <div class="error" id="workModeError"></div>
-          </div>
-        </div>
-        <!-- Extra fields (hidden at first) -->
-        <div id="remoteFields" style="display: none; margin-top: 10px">
-          <div class="form-group">
-            <input id="laptop" type="text" placeholder="Laptop Specs" />
-            <div class="error"></div>
-          </div>
-          <br /><br />
-          <div class="form-group">
-            <input id="internet" type="text" placeholder="Internet Speed" />
-            <div class="error"></div>
-          </div>
-          <br /><br />
-          <div class="form-group">
-            <input id="Salary" type="number" placeholder="Expected Salary" />
-            <div class="error"></div>
-          </div>
-          <div>
-            <br />
-            <label>Work With us</label>
-            <br /><br />
-            <div class="radio-group">
-              <label
-                ><input type="radio" name="remote" id="work-remote-btn" />
-                Yes</label
-              >
-              <label><input type="radio" name="remote" />No</label>
-            </div>
-          </div>
-        </div>
-
-        <div id="onsiteFields" style="display: none; margin-top: 10px">
-          <div class="form-group">
-            <input id="Location" type="text" placeholder="Office Location" />
-            <div class="error"></div>
-          </div>
-          <br />
-          <div class="form-group">
-            <input id="Shift" type="text" placeholder="Shift Timing" />
-            <div class="error"></div>
-          </div>
-        </div>
-        <div class="btns">
-          <button class="btn secondary">Back</button>
-          <button class="btn">Next</button>
-        </div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="step" id="step3">
-        <h2>Step 3: Profile Details</h2>
-        <div class="form-group">
-          <label>Age</label>
-          <input id="age-input" type="number" placeholder="Enter age" />
-          <div class="error"></div>
-        </div>
-        <div class="form-group">
-          <label>Country</label>
-          <select>
-            <option>-- Select Country --</option>
-            <option>USA</option>
-            <option>UK</option>
-            <option>India</option>
-            <option>Canada</option>
-            <option>Germany</option>
-          </select>
-          <div class="error"></div>
-        </div>
-        <div class="form-group">
-          <label>Short Bio</label>
-          <textarea
-            id="text-area"
-            rows="4"
-            placeholder="Write something about yourself..."
-          ></textarea>
-          <div id="word-Count"></div>
-          <div class="error"></div>
-        </div>
-        <div class="btns">
-          <button class="btn secondary">Back</button>
-          <button class="btn">Next</button>
-        </div>
-      </div>
-
-      <!-- STEP 4 -->
-      <div class="step" id="step4">
-        <h2>Step 4: Confirmation</h2>
-        <p>Please review your details before submitting.</p>
-        <ul>
-          <li><strong>Username:</strong> BOB</li>
-          <li><strong>Email:</strong> Bob@gamil</li>
-          <li><strong>Gender:</strong>male</li>
-          <li><strong>Skills:</strong> js</li>
-          <li><strong>Work Mode:</strong>Remote</li>
-          <li><strong>Age:</strong> 98</li>
-          <li><strong>Country:</strong> Pakistan</li>
-          <li>
-            <strong>Bio:</strong>Crafting code by day, debugging dreams by
-            night. Let's turn ideas into reality! #DeveloperLife #CodingWizard
-          </li>
-        </ul>
-        <div class="btns">
-          <button class="btn secondary">Back</button>
-          <button class="btn">Submit</button>
-        </div>
-      </div>
     </div>
     <script src="script.js"></script>
   </body>

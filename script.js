@@ -24,6 +24,9 @@ const inputAge = document.getElementById("age-input");
 const inputText = document.getElementById("text-area");
 let emailReg = /^[a-zA-Z0-9._%+-]+@gmail.com$/;
 
+const skillError = document.getElementById("SkillsError");
+const select_Country_Error = document.getElementById("select-Country");
+
 document.addEventListener("DOMContentLoaded", () => {
   let currentStep = 0;
   function showStep(index) {
@@ -33,10 +36,36 @@ document.addEventListener("DOMContentLoaded", () => {
     updateProgressBar();
   }
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  const handleNext = function () {
+    let valid = false;
+    if (currentStep === 0) valid = validationStep1();
+    else if (currentStep === 1) valid = validationStep2();
+    else if (currentStep === 2) valid = validationStep3();
+    else {
+      valid = true;
+    }
+    if (valid && currentStep < steps.length - 1) {
+      currentStep++;
+      if (currentStep === 3) {
+        const bioValue = document.getElementById("text-area").value;
+        document.getElementById("bio-div").innerText = bioValue;
+      }
+      showStep(currentStep);
+    }
+  };
+  const handleBack = function () {
+    if (currentStep > 0) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  };
 
-    validation();
+  document.querySelectorAll(".btn-next").forEach((btn) => {
+    btn.addEventListener("click", handleNext);
+  });
+
+  document.querySelectorAll(".btn-prev ").forEach((btn) => {
+    btn.addEventListener("click", handleBack);
   });
 
   // Dispaly Error
@@ -65,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (errorDisplay) errorDisplay.innerText = "";
   };
   //Check Validtion 1st step
-  const validation = function () {
+  const validationStep1 = function () {
     const selectGender = document.querySelector('input[name="gender"]:checked');
 
     const inputuserName = username.value.trim();
@@ -121,95 +150,41 @@ document.addEventListener("DOMContentLoaded", () => {
   radio_other.addEventListener("change", () => {
     other_gender_div.style.display = "block";
   });
-  document.querySelectorAll('input[name="gender"]').forEach((radio) => {
-    if (radio.value !== "Other") {
-      radio.addEventListener("change", () => {
-        other_gender_input.style.display = "none";
+  const genderRadio = document.querySelectorAll('input[name="gender"]');
+  genderRadio.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio_other.checked) {
+        other_gender_div.style.display = "block";
+      } else {
+        other_gender_div.style.display = "none";
         other_gender_input.value = "";
-      });
-    }
+      }
+    });
   });
 
-  //step1 => next
-  const nextBtn1 = document.querySelector("#step1 .btn");
-  nextBtn1.addEventListener("click", (e) => {
-    e.preventDefault();
+  const validationStep2 = function () {
+    const skills = document.querySelectorAll(`input[name="skill"]:checked`);
 
-    if (validation()) {
-      currentStep = 1;
-      showStep(currentStep);
-    }
-  });
-
-  // step 2=> back
-  const backbtn = document.querySelector("#step2 .btn.secondary");
-  backbtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    currentStep = 0;
-    showStep(currentStep);
-  });
-
-  //step 2 => 3
-  const nextBtn2 = document.querySelector("#step2 .btn:not(.secondary)");
-  nextBtn2.addEventListener("click", (e) => {
-    e.preventDefault();
-    let valid = false;
+    let valid = true;
     if (remote_btn.checked) {
       valid = validationRemote();
+      successGroup("workModeError");
     } else if (on_site_btn.checked) {
       valid = validationOn_site();
-    }
-
-    if (valid) {
-      currentStep = 2;
-      showStep(currentStep);
-    }
-    if (!remote_btn.checked) {
-      displayErrorGroup("workModeError", "Select work mood");
+      successGroup("workModeError");
     } else {
-      valid = validationRemote;
+      displayErrorGroup("workModeError", "Please select at least one skill!");
+      valid = false;
     }
-    if (!on_site_btn.checked) {
-      displayErrorGroup("workModeError", "Select work mood");
+
+    if (skills.length === 0) {
+      displayErrorGroup("SkillsError", "Please select at least one skill!");
+      valid = false;
     } else {
-      valid = validationOn_site;
+      successGroup("skills");
     }
-  });
-  // Step Back 3 => 2
-  const backbtn2 = document.querySelector("#step3 .btn.secondary");
-  backbtn2.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    currentStep = 1;
-    showStep(currentStep);
-  });
-
-  //Step 3 => 4
-
-  const nextBtn3 = document.querySelector("#step3 .btn:not(.secondary)");
-  nextBtn3.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (validationStep3()) {
-      currentStep = 3;
-      showStep(currentStep);
-    }
-  });
-
-  //Step  Back 4 =>3
-  const backbtn3 = document.querySelector("#step4 .btn.secondary");
-  backbtn3.addEventListener("click", (e) => {
-    e.preventDefault();
-    currentStep = 2;
-    showStep(currentStep);
-  });
-
-  // Step 4
-  const nextBtn4 = document.querySelector("#step4 .btn:not(.secondary)");
-  nextBtn4.addEventListener("click", () => {
-    alert("Form submitted successfully ✅");
-  });
-  //selecting remote/on-site
-
+    return valid;
+  };
   // Remote btn
   remote_btn.addEventListener("change", () => {
     remote_fields.style.display = "block";
@@ -306,15 +281,17 @@ document.addEventListener("DOMContentLoaded", () => {
   //TextArea
   const TextArea = document.getElementById("text-area");
   const counterdiv = document.getElementById("word-Count");
+  const maxLength = TextArea.getAttribute("maxlength");
   TextArea.addEventListener("input", () => {
     let currentLength = TextArea.value.length;
-    counterdiv.innerText = `${currentLength}/50`;
+    counterdiv.innerText = `${currentLength}/${maxLength}`;
     if (currentLength >= 50) {
       alert(`${currentLength} Limite is reached !`);
     }
   });
   //step 3 validation
   const validationStep3 = function () {
+    const select_Country = document.getElementById("Country");
     let age = inputAge.value.trim();
     let bio = inputText.value.trim();
     let valid = true;
@@ -330,6 +307,26 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       success(inputText);
     }
+
+    if (select_Country.value === "") {
+      displayError(select_Country_Error, "Please Select Country");
+      valid = false;
+    } else {
+      success(select_Country);
+      valid = true;
+    }
+
     return valid;
   };
+
+  // Submit
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (validationStep3()) {
+      alert("Form submitted successfully ✅");
+    }
+  });
+
+  showStep(currentStep);
 });
